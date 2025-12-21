@@ -39,6 +39,7 @@
     "type": "git",
     "url": ""
   },
+  "type": "module",
   "author": "jacky.liang",
   "license": "MIT"
 }
