@@ -7,7 +7,13 @@
     "declarations": true
   },
   "dependencies": {
+    "ali-oss": "^6.23.0",
+    "dotenv": "^17.2.3",
     "egg": "^3.17.5",
+    "egg-cors": "^3.0.1",
+    "egg-jwt": "^3.1.7",
+    "egg-multipart": "^3.5.0",
+    "egg-mysql": "^5.0.0",
     "egg-scripts": "2"
   },
   "devDependencies": {
@@ -22,7 +28,7 @@
   "scripts": {
     "start": "egg-scripts start --daemon --title=egg-server-server",
     "stop": "egg-scripts stop --title=egg-server-server",
-    "dev": "egg-bin dev",
+    "dev": "egg-bin dev ",
     "test": "npm run lint -- --fix && npm run test:local",
     "test:local": "egg-bin test",
     "cov": "egg-bin cov",
