@@ -1,0 +1,42 @@
+const { Controller } = require('egg');
+
+class PortsController extends Controller {
+  async index() {
+    const { ctx } = this;
+    const list = await ctx.service.ports.list(ctx.request.query);
+    ctx.body = list;
+  }
+  async create() {
+    const { ctx } = this;
+    // ctx.validate(this.createRule);
+    const id = await ctx.service.ports.create(ctx.request.body);
+    ctx.body = {
+      vendorid: id,
+    };
+    ctx.status = 201;
+  }
+  async update() {
+    const { ctx } = this;
+    const id = ctx.request.body;
+    const ret = await ctx.service.ports.update(
+      Object.assign({ id }, ctx.request.body)
+    );
+    ctx.body = {
+      id: ret.id,
+    };
+    ctx.status = 204;
+  }
+  async destroy(params) {
+    const { ctx } = this;
+    // ctx.validate(this.createRule);
+    const { id } = ctx.request.body;
+    console.log(ctx.request.body);
+    await ctx.service.ports.destroy(id);
+    ctx.body = {
+      id: id,
+    };
+    ctx.status = 204;
+  }
+}
+
+module.exports = PortsController;

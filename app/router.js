@@ -22,5 +22,22 @@ module.exports = (app) => {
   router.put('/api/products', controller.products.update);
   router.delete('/api/products', controller.products.destroy);
 
+  // Upload the pictures
   router.post('/api/upload', controller.upload.upload);
+
+  // Get the ports
+  router.get('/api/ports', controller.ports.index);
+
+  // Operated the orders
+
+  router.get('/api/orders', controller.orders.index);
+  router.post('/api/orders', controller.orders.create);
+  router.put('/api/orders', controller.orders.update);
+  router.delete('/api/orders', controller.orders.destroy);
+
+  // Get User
+  router.get('/api/users', controller.users.index);
+  router.post('/api/users', controller.users.create);
+  router.put('/api/users', controller.users.update);
+  router.delete('/api/users', controller.users.destroy);
 };
