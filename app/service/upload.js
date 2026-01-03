@@ -9,6 +9,7 @@ const client = new OSS({
   accessKeyId: 'LTAI5tSPCot4nrZhSKfkwANh',
   accessKeySecret: process.env.ACCESSKEYSECRET,
   bucket: 'icewordgroup',
+  secure: true,
 });
 
 class UploadService extends Service {

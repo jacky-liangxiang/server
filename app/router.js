@@ -40,4 +40,8 @@ module.exports = (app) => {
   router.post('/api/users', controller.users.create);
   router.put('/api/users', controller.users.update);
   router.delete('/api/users', controller.users.destroy);
+
+  // Get Logs Type
+
+  router.get('/api/logstype', controller.logstype.index);
 };

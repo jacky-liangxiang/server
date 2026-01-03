@@ -14,6 +14,7 @@ class OrdersService extends Service {
         id: params.id,
       };
     }
+    options.orders = [['created', 'desc']];
     const projects = await this.app.mysql.select('orders', options);
     return projects;
   }
