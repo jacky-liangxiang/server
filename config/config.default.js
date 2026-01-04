@@ -1,5 +1,5 @@
 /* eslint valid-jsdoc: "off" */
-
+const path = require('path');
 /**
  * @param {Egg.EggAppInfo} appInfo app info
  */
@@ -42,6 +42,13 @@ module.exports = (appInfo) => {
     },
     multipart: {
       mode: 'file',
+    },
+    static: {
+      prefix: '/public/', // 访问路径前缀
+      dir: path.join(appInfo.baseDir, 'app/public'),
+      dynamic: true,
+      preload: false,
+      buffer: false,
     },
   });
 
